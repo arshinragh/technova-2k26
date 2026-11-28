@@ -1,0 +1,23 @@
+# TECHNOVA 2K26
+
+> TECHNOVA 2K26 is a student innovation competition organised by the TECHNOVA 2K26 organising team at UKF College of Engineering and Technology, Kerala, India.
+
+The competition is for school and engineering students and includes a quiz, an ideathon and a hackathon. Visit the official pages for current eligibility, dates and event details.
+
+## Event information
+
+- [Home](https://technovaukfcet.in/): Event overview and registration access.
+- [About](https://technovaukfcet.in/about): Competition background and highlights.
+- [Categories](https://technovaukfcet.in/categories): Student categories and eligibility.
+- [Prizes](https://technovaukfcet.in/prizes): Prize information.
+- [Schedule](https://technovaukfcet.in/schedule): Competition schedule.
+- [FAQ](https://technovaukfcet.in/faq): Frequently asked questions.
+- [Events](https://technovaukfcet.in/events): Event details.
+
+## Participation and policies
+
+- [Registration](https://technovaukfcet.in/#register): Participant registration form.
+- [Participant login](https://technovaukfcet.in/#participant): Access the participant dashboard.
+- [Privacy policy](https://technovaukfcet.in/privacy): How participant information is handled.
+- [Terms](https://technovaukfcet.in/terms): Terms of participation.
+- [Contact](https://technovaukfcet.in/contact): Contact the organising team.

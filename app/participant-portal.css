@@ -1,0 +1,370 @@
+.participant-portal {
+  min-height: 75vh;
+  padding: clamp(20px, 5vw, 62px) max(5vw, calc((100vw - 1180px) / 2));
+  background: #fff3e7;
+  color: #211619;
+}
+.participant-portal h1, .participant-portal h2 { color: #8a0716; }
+.participant-portal h2 { margin-bottom: 10px; }
+.participant-portal p { margin-bottom: 10px; color: #513e40; }
+.participant-login { max-width: 500px; margin: 20px auto; }
+.participant-login label { margin: 14px 0; }
+.participant-login button { margin: 5px 8px 0 0; }
+.participant-header, .participant-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.participant-header { margin-bottom: 20px; }
+.participant-header p:first-child { font-weight: 800; }
+.participant-access code { display: block; margin-top: 5px; overflow-wrap: anywhere; color: #8a0716; font-size: 16px; }
+.participant-access small { display: block; margin-top: 7px; }
+.participant-rounds ol, .participant-details { display: grid; gap: 14px; }
+.participant-rounds ol { margin: 0; padding: 0; list-style: none; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.participant-rounds li { padding: 16px; }
+.participant-rounds li small { color: #8a0716; font-weight: 800; }
+.participant-rounds h3 { margin: 6px 0; }
+.participant-details { grid-template-columns: 1.3fr 1fr; }
+.participant-details a { display: inline-flex; align-items: center; gap: 6px; color: #8a0716; overflow-wrap: anywhere; }
+.participant-ticket-area { margin-bottom: 28px; }
+.ticket-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.participant-ticket { display: grid; grid-template-columns: minmax(0, 2.5fr) minmax(215px, 1fr); max-width: 950px; overflow: hidden; border-radius: 22px; box-shadow: 0 18px 50px #57051636; }
+.participant-ticket-main { position: relative; overflow: hidden; padding: clamp(24px, 4vw, 48px); color: white; background: radial-gradient(circle at 100% 5%, #d4463980, transparent 38%), linear-gradient(130deg, #370714, #800d20 65%, #b42629); }
+.participant-ticket-main::after { content: ''; position: absolute; width: 240px; height: 240px; border: 1px solid #ffc49735; border-radius: 50%; right: -100px; bottom: -105px; box-shadow: 0 0 0 25px #ffc4970d, 0 0 0 50px #ffc4970d; pointer-events: none; }
+.ticket-brand { display: flex; justify-content: space-between; gap: 15px; color: #f7c29d; font-size: 10px; font-weight: 800; letter-spacing: .1em; }
+.ticket-brand span { white-space: nowrap; }
+.ticket-title { margin-top: 34px; }
+.participant-portal .ticket-title h2 { color: #fff8ef; font-size: clamp(35px, 7vw, 74px); font-weight: 900; letter-spacing: -.06em; line-height: .9; margin: 0; }
+.ticket-title div { color: #ffbd73; font-size: clamp(38px, 7vw, 68px); font-weight: 900; letter-spacing: -.04em; line-height: 1; }
+.participant-portal .ticket-tagline { color: #ffd4b2; font-size: 11px; font-weight: 800; letter-spacing: .15em; margin: 13px 0 0; }
+.ticket-rule { width: 50px; height: 3px; background: #ffbd73; margin: 26px 0 20px; }
+.participant-portal .ticket-type { color: #ffcfac; font-size: 11px; font-weight: 800; letter-spacing: .12em; }
+.participant-ticket-main dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 23px 0 26px; }
+.participant-ticket-main dt { color: #f4bca6; font-size: 10px; font-weight: 800; letter-spacing: .12em; margin-bottom: 5px; }
+.participant-ticket-main dd { margin: 0; font-weight: 800; font-size: 15px; overflow-wrap: anywhere; }
+.ticket-notice { color: #ffe3d3; display: block; font-size: 11px; }
+.participant-ticket-stub { display: flex; flex-direction: column; align-items: flex-start; padding: 30px 25px; border-left: 2px dashed #d8a077; background: #f9e9d4; color: #4c101b; }
+.participant-portal .ticket-round, .participant-portal .ticket-id-label { color: #98162a; font-size: 10px; font-weight: 900; letter-spacing: .12em; margin: 0 0 5px; }
+.ticket-event { font-size: 20px; letter-spacing: -.03em; }
+.participant-portal .ticket-date { font-size: 12px; color: #9c3c3a; font-weight: 800; margin: 5px 0 18px; }
+.ticket-qr { width: min(100%, 190px); background: white; padding: 6px; border-radius: 8px; }
+.ticket-qr canvas { display: block; width: 100%; height: auto; }
+.participant-portal .ticket-id-label { margin: 20px 0 6px; }
+.participant-ticket-stub code { font-weight: 800; font-size: 14px; overflow-wrap: anywhere; }
+.participant-ticket-stub small { margin-top: 17px; font-size: 11px; }
+.ticket-url { margin-top: auto; padding-top: 25px; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #98162a; }
+@media (max-width: 680px) {
+  .participant-rounds ol, .participant-details { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+  .participant-ticket { grid-template-columns: 1fr; }
+  .participant-ticket-stub { border-left: 0; border-top: 2px dashed #b65448; }
+}
+@media print {
+  .view-participant:has(.participant-ticket) header,
+  .view-participant:has(.participant-ticket) footer,
+  .view-participant:has(.participant-ticket) .alert,
+  .view-participant .participant-portal:has(.participant-ticket) > :not(.participant-ticket-area),
+  .view-participant .ticket-actions { display: none !important; }
+  .participant-portal:has(.participant-ticket) { padding: 0; min-height: 0; background: white; }
+  .participant-ticket { print-color-adjust: exact; -webkit-print-color-adjust: exact; box-shadow: none; break-inside: avoid; }
+}
+
+.ideathon-gate { margin-top: 14px; }
+.ideathon-gate p { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; line-height: 1.5; }
+.ideathon-gate svg { flex: none; margin-top: 3px; }
+.ideathon-page { background: linear-gradient(135deg,#8e001c,#5c0b24); color: white; border: 0; padding: clamp(25px,4vw,48px); }
+.participant-portal .ideathon-page h2, .participant-portal .ideathon-page p { color: white; }
+.ideathon-page h2 { font-size: clamp(28px,4vw,48px); line-height: 1.1; }
+.ideathon-eyebrow { display:flex; align-items:center; gap:8px; color:#ffd3a4; font-weight:800; letter-spacing:.08em; font-size:12px; margin-bottom:18px; }
+.slot-card { margin-bottom: 22px; border: 1px solid #edd3c5; padding: clamp(22px, 4vw, 34px); }
+.participant-portal .slot-eyebrow { color: #a11128; font-size: 12px; letter-spacing: .12em; font-weight: 800; }
+.slot-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(185px,1fr)); gap: 10px; margin: 20px 0; }
+.slot-option { display: flex; align-items: center; gap: 10px; border: 1px solid #e2cac1; background: #fffaf6; border-radius: 12px; padding: 13px; cursor: pointer; }
+.slot-option.selected { border-color: #a80b29; background: #fff0ec; box-shadow: 0 0 0 1px #a80b29; }
+.slot-option:has(input:disabled) { opacity: .55; cursor: not-allowed; }
+.slot-option input { width: auto; accent-color: #a80b29; }
+.slot-option span, .slot-confirmed { display: grid; gap: 5px; }
+.slot-option small, .slot-confirmed small, .participant-portal .slot-footnote { font-size: 12px; color: #725a5a; }
+.slot-confirmed { background: #fff4ec; border: 1px solid #ead1bf; border-radius: 12px; padding: 18px; justify-items: start; }
+.slot-confirmed strong { color: #8a0716; }
+.participant-portal .slot-footnote { margin: 10px 0 0; }
+.participant-portal .ticket-slot { margin: 15px 0 0; color: #98162a; font-weight: 800; font-size: 13px; }
+
+/* Mobile layout for the participant journey and assessment. */
+@media (max-width: 800px) {
+  .view-register .register-form { padding: 18px 5% 36px; }
+  .view-register .register-form h1 { font-size: 28px; }
+  .view-register .register-form > .muted,
+  .view-register .register-form label,
+  .view-register .register-form .check,
+  .view-register .register-form .privacy,
+  .view-register .privacy-link,
+  .view-register .registration-status,
+  .view-register .registration-status button,
+  .view-register .address-helper { font-size: 14px; line-height: 1.45; }
+  .view-register .register-form input:not([type=checkbox]),
+  .view-register .register-form select,
+  .view-register .register-form textarea,
+  .view-register .register-form .phone-field input { font-size: 16px; min-height: 46px; }
+  .view-register .register-form input::placeholder { font-size: 15px; }
+  .view-register .phone-field { min-height: 46px; }
+  .view-register .phone-field > b { font-size: 14px; }
+  .view-register .form-grid { gap: 14px; }
+  .view-register .form-section h2 { font-size: 19px; }
+  .view-register .register-form .check input { width: 20px; height: 20px; flex: 0 0 20px; }
+  .view-quiz .mobile-block { display: none; }
+  .view-quiz .desktop-quiz { display: block; min-width: 0; }
+  .view-quiz .quiz-page { padding: 22px 4% 40px; }
+  .view-quiz .page-title { display: flex; flex-wrap: wrap; gap: 12px; }
+  .view-quiz .page-title h1 { font-size: clamp(27px, 7vw, 36px); }
+  .view-quiz .quiz-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .view-quiz .quiz-layout > section, .view-quiz .navigator { min-width: 0; }
+  .view-quiz .quiz-tabs { display: flex; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+  .view-quiz .quiz-tabs button { flex: 0 0 auto; min-height: 44px; font-size: 13px; padding: 10px 12px; }
+  .view-quiz .question-card { padding: 20px 16px; }
+  .view-quiz .question-meta { display: flex; flex-wrap: wrap; gap: 9px; }
+  .view-quiz .question-meta button { min-height: 44px; }
+  .view-quiz .question-card h2 { font-size: 20px; line-height: 1.45; overflow-wrap: anywhere; white-space: pre-wrap; }
+  .view-quiz .options > button { min-height: 48px; padding: 12px; text-align: left; white-space: normal; overflow-wrap: anywhere; }
+  .view-quiz .question-actions { flex-wrap: wrap; }
+  .view-quiz .question-actions button { flex: 1 1 125px; min-height: 46px; }
+  .view-quiz .number-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 8px; }
+  .view-quiz .number-grid button { min-height: 44px; }
+  .view-quiz .timer { min-height: 44px; }
+  .participant-portal { padding: 24px 4%; }
+  .participant-portal .participant-header h1 { font-size: clamp(27px, 8vw, 38px); overflow-wrap: anywhere; }
+  .participant-portal .participant-actions { width: 100%; }
+  .participant-portal .participant-actions button { flex: 1 1 140px; min-height: 46px; }
+  .participant-portal .slot-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+  .participant-portal .slot-option { min-height: 66px; }
+  .participant-portal .slot-option input { width: 20px; height: 20px; flex: 0 0 20px; }
+  .participant-portal .ticket-actions button { min-height: 46px; flex: 1 1 180px; }
+  .participant-portal table { display: block; max-width: 100%; overflow-x: auto; }
+}
+@media (max-width: 480px) {
+  .view-register .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .view-register .form-grid > * { grid-column: 1 / -1; min-width: 0; }
+  .participant-ticket { grid-template-columns: minmax(0, 1fr); }
+  .participant-ticket-stub { border-left: 0; border-top: 2px dashed #d8a077; }
+  .ticket-brand { flex-wrap: wrap; }
+  .participant-ticket-main dl { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Extra-small phones and touch-friendly navigation. */
+@media (max-width: 650px) {
+  html { scroll-padding-top: 16px; -webkit-text-size-adjust: 100%; }
+  body { font-size: 16px; }
+  .nova-home { --nova-gutter: 5%; }
+  .nova-nav nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 8px; }
+  .nova-nav nav a { display: flex; align-items: center; min-width: 0; min-height: 44px; padding: 7px 0; font-size: 14px; line-height: 1.2; }
+  .nova-nav > .nova-cta { min-height: 44px; font-size: 15px; }
+  .nova-hero-copy { padding-top: 20px; }
+  .nova-intro { font-size: 16px; line-height: 1.55; }
+  .nova-event-date { font-size: 14px; line-height: 1.4; }
+  .nova-countdown span { min-width: 60px; font-size: 12px; }
+  .nova-content { width: 90%; }
+  .nova-content p, .nova-content li, .nova-faq summary { font-size: 16px; line-height: 1.5; }
+  .nova-cta, .nova-category-back { min-height: 44px; }
+  .nova-schedule { max-width: 100%; -webkit-overflow-scrolling: touch; }
+  .topbar .hamburger { min-width: 44px; min-height: 44px; }
+  .topbar nav.open { max-height: calc(100dvh - 78px); overflow-y: auto; overscroll-behavior: contain; }
+  .topbar nav.open > button, .topbar nav.open > a { min-height: 44px; font-size: 16px; }
+  .participant-login label { font-size: 15px; }
+  .participant-login input { min-height: 48px; font-size: 16px; }
+  .participant-login button { min-height: 48px; width: 100%; margin: 6px 0 0; }
+  .participant-portal .card { min-width: 0; }
+  .participant-portal .slot-card, .participant-portal .participant-rounds .card { padding: 20px 16px; }
+  .participant-portal .slot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .participant-portal .slot-option { min-width: 0; padding: 10px; gap: 8px; }
+  .participant-portal .slot-option strong { font-size: 14px; line-height: 1.3; }
+  .participant-portal .slot-option small { font-size: 12px; line-height: 1.25; }
+  .participant-portal .slot-card form > .primary { width: 100%; min-height: 48px; white-space: normal; }
+  .participant-portal .slot-confirmed { width: 100%; }
+  .participant-portal .slot-confirmed button { min-height: 48px; }
+  .participant-portal .ticket-actions { display: grid; grid-template-columns: 1fr; }
+  .participant-portal .ticket-actions button { width: 100%; }
+  .view-quiz .quiz-intro, .view-quiz .navigator { padding: 20px 16px; }
+  .view-quiz .subject-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .view-quiz .subject-cards article { min-width: 0; }
+  .view-quiz .quiz-intro > .primary { width: 100%; min-height: 48px; white-space: normal; }
+  .view-quiz .question-actions { position: sticky; bottom: 0; z-index: 2; background: #fff; margin-inline: -4px; padding: 10px 4px max(10px, env(safe-area-inset-bottom)); }
+  .view-quiz .question-actions button { min-height: 48px; }
+  .view-quiz .navigator .wide { min-height: 48px; }
+}
+@media (max-width: 340px) {
+  .participant-portal .slot-grid { grid-template-columns: minmax(0, 1fr); }
+  .nova-nav nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .view-quiz .subject-cards { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Refined phone presentation. */
+@media (max-width: 650px) {
+  .nova-home:not(.nova-detail) .nova-nav { background: #690012; padding-top: 16px; padding-bottom: 12px; }
+  .nova-brand { letter-spacing: -.045em; }
+  .nova-nav nav { padding-top: 10px; border-top: 1px solid #ffffff2b; }
+  .nova-nav nav a { color: #fff2ec; font-weight: 650; }
+  .nova-nav > .nova-cta { padding-inline: 18px; background: #fff8ef; color: #7e0016; }
+  .nova-hero-copy { position: relative; padding-top: 30px; padding-bottom: 32px; }
+  .nova-hero h1 { font-size: clamp(43px, 11vw, 68px); letter-spacing: -.045em; }
+  .nova-hero .nova-tagline { margin-top: 12px; font-size: clamp(24px, 7vw, 34px); }
+  .nova-hero-copy > .nova-cta { min-height: 50px; padding-inline: 24px; box-shadow: 0 8px 20px #3d00162b; }
+  .nova-countdown { gap: 6px; }
+  .nova-countdown span, .nova-countdown span:first-child { min-width: 62px; padding: 8px 7px; margin: 0; border: 1px solid #ffffff38; border-radius: 10px; background: #ffffff10; }
+  .nova-countdown span + span { border-left: 1px solid #ffffff38; }
+  .nova-hero-art { border-radius: 20px 20px 0 0; }
+  .nova-prizes { padding-block: 23px; }
+  .nova-stats { gap: 18px 0; }
+  .nova-stats strong { font-size: clamp(30px, 9vw, 42px); }
+  .nova-content { padding-top: 28px; padding-bottom: 40px; }
+  .nova-section { margin-top: 25px; }
+  .nova-category { min-height: 112px; border-radius: 16px; box-shadow: 0 7px 18px #52102116; }
+  .nova-journey article, .nova-category-info, .nova-category-facts section { background: #fffdfb; border-color: #ebdcd5; box-shadow: 0 8px 24px #6e26300d; }
+  .nova-journey article { padding: 20px 16px; }
+  .participant-portal { background: linear-gradient(180deg, #f8ece7, #fff8f1 30%); }
+  .participant-portal .card, .view-quiz .card { border: 1px solid #eadcd8; border-radius: 18px; box-shadow: 0 8px 26px #6315270d; }
+  .participant-portal .participant-header { align-items: flex-start; gap: 16px; margin-bottom: 22px; }
+  .participant-portal .participant-header p:first-child { color: #a30e2c; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+  .participant-portal .slot-option { background: #fffdfa; border-color: #e8d7d1; border-radius: 12px; }
+  .participant-portal .slot-option.selected { background: #fff0ec; border-color: #a80b29; box-shadow: 0 0 0 1px #a80b29; }
+  .participant-portal .primary, .view-register .primary, .view-quiz .primary { border-radius: 10px; }
+  .view-register .register-form { background: #fffaf7; }
+  .view-register .form-section { padding-top: 8px; }
+  .view-register .register-form input:not([type=checkbox]), .view-register .register-form select { border-radius: 10px; background-color: #fff; }
+  .view-quiz .quiz-tabs { gap: 6px; border: 0; }
+  .view-quiz .quiz-tabs button { border-radius: 10px; background: #f7ebe7; }
+  .view-quiz .quiz-tabs button.active { color: #fff; background: #970d29; border: 0; }
+  .view-quiz .quiz-tabs button.active span { color: #851126; }
+  .view-quiz .options > button { border-radius: 11px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @media (max-width: 650px) {
+    .nova-cta, .participant-portal button, .view-quiz button { transition: transform .15s ease, background-color .15s ease; }
+    .nova-cta:active, .participant-portal button:active, .view-quiz button:active { transform: scale(.98); }
+  }
+}
+
+/* The compact menu is only shown on phones; desktop navigation is unchanged. */
+.nova-mobile-menu { display: none; }
+@media (max-width: 650px) {
+  .nova-nav { grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; }
+  .nova-nav > nav { display: none; }
+  .nova-mobile-menu { display: contents; }
+  .nova-mobile-menu > summary { display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; color: #fff; border: 1px solid #ffffff73; border-radius: 10px; background: #ffffff14; cursor: pointer; list-style: none; }
+  .nova-mobile-menu > summary::-webkit-details-marker { display: none; }
+  .nova-mobile-menu > summary:focus-visible { outline: 3px solid #ffda9a; outline-offset: 3px; }
+  .nova-mobile-menu > nav { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 4px; width: 100%; margin: 8px 0 3px; padding: 8px; border: 1px solid #ffffff38; border-radius: 14px; background: #600012; }
+  .nova-nav .nova-mobile-menu > nav a { display: flex; align-items: center; min-height: 44px; padding: 10px; border-radius: 8px; color: #fff8f4; font-size: 15px; line-height: 1.3; }
+  .nova-nav .nova-mobile-menu > nav a[aria-current="page"] { background: #ffffff22; }
+  .nova-mobile-menu:not([open]) > nav { display: none; }
+}
+@media (max-width: 650px) {
+  .nova-hero { overflow: visible; z-index: 20; }
+  .nova-nav { z-index: 10; }
+  .nova-mobile-menu { display: block; grid-column: 3; grid-row: 1; }
+  .nova-mobile-menu > nav { position: absolute; left: 5%; right: 5%; top: calc(100% + 4px); width: auto; margin: 0; z-index: 20; box-shadow: 0 12px 28px #31000b55; }
+}
+
+.legal-site { min-height: 100vh; display: flex; flex-direction: column; background: #fffaf6; color: #261c1d; }
+.legal-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px max(5vw, calc((100vw - 1100px)/2)); background: #81051b; color: #fff; }
+.legal-brand { font-size: 24px; font-weight: 900; letter-spacing: -.04em; text-decoration: none; }
+.legal-brand span { font-size: 13px; font-weight: 700; letter-spacing: .06em; margin-left: 8px; }
+.legal-home { border: 1px solid #ffffff88; padding: 10px 14px; border-radius: 999px; white-space: nowrap; }
+.legal-main { width: min(90%, 820px); margin: 0 auto; padding: 60px 0 70px; flex: 1; }
+.legal-eyebrow { color: #a50a27; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 800; }
+.legal-main h1 { font-size: clamp(36px, 7vw, 60px); color: #80091d; letter-spacing: -.04em; }
+.legal-intro { color: #574748; max-width: 65ch; font-size: 18px; }
+.legal-content { border-top: 1px solid #e7d6cf; margin-top: 32px; }
+.legal-content section { padding-top: 30px; }
+.legal-content h2 { color: #841128; font-size: 23px; margin-bottom: 10px; }
+.legal-content p, .legal-contact p { color: #44383a; font-size: 16px; line-height: 1.7; }
+.legal-content a, .legal-contact a { color: #970d29; text-decoration: underline; overflow-wrap: anywhere; }
+.legal-contact { margin-top: 40px; padding: 22px; border: 1px solid #ebd8d0; background: #fff2e9; border-radius: 15px; }
+.legal-contact p { margin: 8px 0 0; }
+.legal-footer, .policy-footer-links { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.legal-footer { padding: 24px 5%; background: #f5eae4; justify-content: space-between; }
+.legal-footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
+.policy-footer-links a, .legal-footer a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 650px) { .legal-header { padding: 16px 5%; } .legal-brand { font-size: 21px; } .legal-brand span { display: block; margin: 3px 0 0; font-size: 10px; } .legal-main { padding: 36px 0 50px; } .legal-footer, .legal-footer nav { gap: 12px; } .policy-footer-links { width: 100%; justify-content: center; } }
+
+/* Page transitions and event navigation. Register buttons retain their own styles. */
+.nova-loading { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; padding: 24px; background: rgba(54, 0, 12, .72); backdrop-filter: blur(10px); }
+.nova-loading-card { width: min(330px, 100%); padding: 38px 32px 32px; text-align: center; color: #fff; background: linear-gradient(145deg, #a80020, #630013); border: 1px solid #ffffff38; border-radius: 24px; box-shadow: 0 24px 80px #26000d66; }
+.nova-loading-card strong { display: block; font-family: var(--font-barlow), sans-serif; font-size: 28px; letter-spacing: .04em; }
+.nova-loading-card strong em { color: #ffd78a; font-style: normal; }
+.nova-loading-card p { color: #ffe3db; font-size: 14px; margin: 8px 0 20px; }
+.nova-loading-orbit { position: relative; display: grid; place-items: center; width: 70px; height: 70px; margin: 0 auto 20px; border-radius: 50%; border: 1px solid #ffffff50; }
+.nova-loading-orbit::before { content: ''; position: absolute; inset: -5px; border: 3px solid transparent; border-top-color: #ffd78a; border-right-color: #ffd78a; border-radius: 50%; animation: nova-spin 1s linear infinite; }
+.nova-loading-orbit span { font-family: var(--font-barlow), sans-serif; font-size: 34px; font-weight: 900; }
+.nova-loading-track { height: 3px; overflow: hidden; border-radius: 99px; background: #ffffff30; }
+.nova-loading-track span { display: block; height: 100%; width: 42%; border-radius: inherit; background: #ffd78a; animation: nova-progress 1.3s ease-in-out infinite; }
+@keyframes nova-spin { to { transform: rotate(360deg); } }
+@keyframes nova-progress { from { transform: translateX(-110%); } to { transform: translateX(340%); } }
+@media (hover: hover) {
+  .nova-nav > nav a, .nova-nav .nova-mobile-menu > nav a { position: relative; border-radius: 8px; transition: background-color .2s ease, color .2s ease, transform .2s ease; }
+  .nova-nav > nav a::after { content: ''; position: absolute; height: 2px; left: 2px; right: 2px; bottom: 0; background: #ffd78a; transform: scaleX(0); transform-origin: center; transition: transform .22s ease; }
+  .nova-nav > nav a:hover, .nova-nav .nova-mobile-menu > nav a:hover { color: #ffdf9d; text-decoration: none; transform: translateY(-2px); }
+  .nova-nav > nav a:hover::after, .nova-nav > nav a[aria-current="page"]::after { transform: scaleX(1); }
+  .nova-nav .nova-mobile-menu > nav a:hover { background: #ffffff1c; }
+}
+@media (prefers-reduced-motion: reduce) { .nova-loading-orbit::before, .nova-loading-track span { animation: none; } .nova-loading-track span { width: 100%; } .nova-nav > nav a, .nova-nav .nova-mobile-menu > nav a, .nova-nav > nav a::after { transition: none; } }
+
+/* Categories landing page */
+.nova-detail .nova-category-index { background: #fff8f5 !important; }
+.nova-category-hero { min-height: clamp(350px, 31vw, 490px); display: flex; align-items: center; position: relative; color: #fff; background: linear-gradient(90deg, #031023f5 0%, #061327e8 32%, #06132775 65%, #06132720 100%), url('/assets/ukf-campus-night.webp') right center / auto 100% no-repeat; background-color: #031023; }
+.nova-category-hero::after { content: ''; position: absolute; inset: auto 0 0; height: 75px; background: linear-gradient(transparent, #fff8f5); pointer-events: none; }
+.nova-category-hero-copy { position: relative; z-index: 1; width: min(85%, 1200px); margin: 0 auto; padding: 40px 0 65px; text-align: left; }
+.nova-category-hero-copy .nova-category-eyebrow { margin: 0 0 14px; font-size: clamp(14px, 1.5vw, 22px); font-weight: 700; letter-spacing: .35em; color: #fff; }
+.nova-category-eyebrow span { color: #fa1742; }
+.nova-category-hero-copy h1 { margin: 0; color: #fff; font-size: clamp(48px, 6vw, 86px); line-height: 1; letter-spacing: -.045em; }
+.nova-category-hero-rule { display: block; width: 90px; height: 7px; margin: 24px 0 18px; border-radius: 9px; background: #ec0037; }
+.nova-category-hero-copy p:last-child { margin: 0; max-width: 460px; color: #fff; font-size: clamp(18px, 1.7vw, 24px); line-height: 1.4; }
+.nova-detail .nova-category-index .nova-content { width: min(85%, 1330px); padding: 0 0 42px; margin-top: -8px; }
+.nova-category-index .nova-section { margin: 0; }
+.nova-category-index .nova-categories { width: 100%; gap: 12px; }
+.nova-category-index .nova-category-link { border-radius: 12px; box-shadow: 0 5px 20px #30101818; }
+.nova-category-index .nova-category-link img { aspect-ratio: 1.8; object-fit: cover; }
+.nova-category-index .nova-category-caption { min-height: 74px; padding: 14px 18px; font-size: clamp(15px, 1.45vw, 21px); }
+.nova-category-index .nova-closing { margin-top: 36px; }
+@media (max-width: 650px) {
+  .nova-category-hero { min-height: 310px; background-position: center, center bottom; background-size: 100% 100%, 100% auto; }
+  .nova-category-hero-copy { width: 88%; padding: 38px 0 58px; }
+  .nova-category-hero-copy h1 { font-size: clamp(42px, 11vw, 60px); }
+  .nova-category-hero-copy p:last-child { max-width: 270px; font-size: 17px; }
+  .nova-category-desktop-break { display: none; }
+  .nova-detail .nova-category-index .nova-content { width: 90%; padding-bottom: 34px; }
+  .nova-category-index .nova-categories { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .nova-category-index .nova-category-caption { min-height: 70px; padding: 10px; gap: 6px; font-size: 14px; }
+  .nova-category-index .nova-category-caption svg { width: 20px; }
+}
+
+/* Bot trap: hidden from people, keyboard navigation and assistive technology. */
+.registration-honeypot { display: none; }
+
+/* A restrained, consistent type system for the public site and portal. */
+.nova-home, .participant-portal, .legal-site { font-family: var(--font-dm), Arial, sans-serif; }
+.nova-home :is(h1, h2, h3, h4), .participant-portal :is(h1, h2, h3, h4), .legal-site :is(h1, h2, h3) { font-family: var(--font-dm), Arial, sans-serif; letter-spacing: -.025em; text-wrap: balance; }
+.nova-home .nova-brand { font-weight: 700; letter-spacing: -.035em; }
+.nova-home .nova-hero-copy h1 { font-family: var(--font-dm), Arial, sans-serif; font-weight: 800; letter-spacing: -.045em; line-height: .98; }
+.nova-home .nova-tagline { font-weight: 700; letter-spacing: -.02em; }
+.nova-home .nova-stats strong, .nova-home .nova-countdown strong { font-weight: 700; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+.nova-home :is(.nova-detail-title, .nova-rule-title, .nova-about-copy h2, .nova-category-hero-copy h1) { font-weight: 700; letter-spacing: -.035em; line-height: 1.1; }
+.nova-home :is(.nova-category-caption, .nova-journey h3, .nova-nav nav, .nova-cta) { font-weight: 700; letter-spacing: -.01em; }
+.nova-home .nova-category-hero-copy .nova-category-eyebrow { font-size: clamp(13px, 1.2vw, 16px); font-weight: 700; letter-spacing: .18em; }
+.nova-home :is(p, li), .participant-portal p, .legal-site p { line-height: 1.6; }
+.nova-home .nova-loading-card strong, .nova-home .nova-loading-orbit span { font-family: var(--font-dm), Arial, sans-serif; }
+@media (max-width: 650px) {
+  .nova-home .nova-hero-copy h1 { font-size: clamp(40px, 11vw, 64px); }
+  .nova-home .nova-category-hero-copy .nova-category-eyebrow { font-size: 13px; letter-spacing: .16em; }
+}
+
+/* More character in the headings while keeping the text easy to read. */
+.nova-home .nova-hero-copy h1 { font-size: clamp(54px, 6.8vw, 104px); font-weight: 700; letter-spacing: -.055em; line-height: .98; }
+.nova-home .nova-hero-copy h1 span { margin-top: .12em; font-size: .88em; font-weight: 700; letter-spacing: .015em; color: #ffdfb3; }
+.nova-home .nova-hero .nova-tagline { margin-top: .7em; font-size: clamp(21px, 2.15vw, 31px); font-weight: 600; letter-spacing: -.025em; line-height: 1.2; }
+.nova-home .nova-hero .nova-tagline::before { content: ''; display: block; width: 42px; height: 3px; margin-bottom: 16px; border-radius: 2px; background: #f4c47e; }
+.nova-home .nova-intro { max-width: 34ch; font-size: clamp(15px, 1.35vw, 18px); line-height: 1.6; }
+.nova-home .nova-nav nav { font-size: clamp(13px, 1.15vw, 16px); letter-spacing: 0; }
+.nova-home .nova-detail-title, .nova-home .nova-category-hero-copy h1 { font-weight: 700; letter-spacing: -.045em; }
+.nova-home .nova-category-caption { line-height: 1.3; }
+@media (max-width: 650px) {
+  .nova-home .nova-hero-copy h1 { font-size: clamp(43px, 10.5vw, 60px); }
+  .nova-home .nova-hero .nova-tagline { font-size: clamp(20px, 5.3vw, 26px); }
+  .nova-home .nova-hero .nova-tagline::before { width: 34px; margin-bottom: 12px; }
+}

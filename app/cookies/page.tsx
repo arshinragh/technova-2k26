@@ -1,0 +1,8 @@
+import { LegalPage, LegalSection } from '../legal-page';
+export const metadata = { title: 'Cookies and Storage | TECHNOVA 2K26', description: 'Technical cookies and browser storage used by TECHNOVA 2K26.' };
+export default function CookiesPage() { return <LegalPage title="Cookies and browser storage" eyebrow="Your browser" intro="The site uses browser storage to provide registration and participant features.">
+ <LegalSection title="Participant session"><p>After registration or sign-in, the site sets a session cookie so your browser can access your participant account. The cookie is HTTP-only and is set for up to seven days. Signing out invalidates the active session.</p></LegalSection>
+ <LegalSection title="Browser storage"><p>The site uses local storage for a visitor identifier and session storage for a registration draft, so information entered during registration can be restored in the same browser session. These items are used to operate the registration experience.</p></LegalSection>
+ <LegalSection title="Managing storage"><p>You can delete cookies and site data in your browser settings. Doing so may sign you out and remove a registration draft; it does not itself delete your registered account from the event database. Contact the organisers for account or data requests.</p></LegalSection>
+ <LegalSection title="Other services"><p>The site is hosted on AWS EC2; its server processes technical request information to deliver pages and protect the service. If the organisers enable other integrations, their use may be reflected in an updated notice.</p></LegalSection>
+ </LegalPage>; }
